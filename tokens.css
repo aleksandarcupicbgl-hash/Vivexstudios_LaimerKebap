@@ -1,28 +1,31 @@
 /* Laimer Kebap Haus · design tokens
- * Derived from the supplied style reference (pizza-parlour poster system):
+ * Laimer Kebap colours in the supplied poster style (pizza-parlour poster system):
  * two neutrals plus one loud red, a condensed uppercase display face, a tracked workhorse sans,
  * 7.2px button radius, pills for tags, one hard 4px drop, checkered and star bands.
  * Display: Anton (free stand-in for Borensa). Body and UI: Familjen Grotesk (free stand-in for Offset TM). */
 :root {
   color-scheme: light;
 
-  /* Colours */
-  --color-red: #ed2023;          /* surfaces, large type, the brand moments */
-  --color-red-deep: #d81b1e;     /* button fills carrying small white text: 5.1:1 instead of 4.35:1 */
-  --color-charcoal: #2b2f36;
+  /* Colours: Laimer Kebap Haus, sampled from the shop photos */
+  --color-laimer-red: #d42a24;   /* the red glass wall behind the counter; white on it 5.05:1 */
+  --color-tafel: #1c1a19;        /* chalkboard black, the black lettering on the wall */
+  --color-flame: #f29021;        /* the flames under the wordmark; small flashes only */
+  --color-wood: #6e4a2e;         /* the wooden counter front */
+  --color-chalk: #ecdccb;        /* warm light text on wood and black */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-gray: #bfbfbf;
 
   /* Aliases used by base.css and the page */
-  --color-paper: var(--color-white); --color-paper-2: #f4f4f4; --color-paper-3: #e9e9ea;
-  --color-ink: var(--color-charcoal); --color-ink-2: var(--color-charcoal); --color-muted: #5d626b;
-  --color-rule: var(--color-gray); --color-rule-2: var(--color-charcoal);
-  --color-accent: var(--color-red); --color-accent-ink: var(--color-white);
-  --color-focus: var(--color-charcoal); --color-error: var(--color-red-deep);
+  --color-red: var(--color-laimer-red); --color-red-deep: var(--color-laimer-red); --color-charcoal: var(--color-tafel);
+  --color-paper: var(--color-white); --color-paper-2: #f4f2ef; --color-paper-3: #e8e4df;
+  --color-ink: var(--color-tafel); --color-ink-2: var(--color-tafel); --color-muted: #5f5a55;
+  --color-rule: var(--color-gray); --color-rule-2: var(--color-tafel);
+  --color-accent: var(--color-laimer-red); --color-accent-ink: var(--color-white);
+  --color-focus: var(--color-tafel); --color-error: var(--color-laimer-red);
   --shadow-hard: rgba(0, 0, 0, 0.25) 0px 4px 4px 0px;
-  --scrim: rgba(43, 47, 54, 0.78);
-  --scrim-soft: rgba(43, 47, 54, 0.15);
+  --scrim: rgba(28, 26, 25, 0.8);
+  --scrim-soft: rgba(28, 26, 25, 0.15);
   --white-24: rgba(255, 255, 255, 0.24);
 
   /* Type */
