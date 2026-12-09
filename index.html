@@ -35,7 +35,7 @@
     <!-- Hero: full-bleed frame, ready for the shop's video or photo -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media" data-slot="hero" data-alt="Der Drehspieß dreht sich im Grill vor der roten Wand">
-        <video class="hero__video" muted loop playsinline preload="auto" poster="./video/hero-spiess.jpg" aria-hidden="true" data-hero-video>
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="./video/hero-spiess.jpg" aria-hidden="true" data-hero-video>
           <source src="./video/hero-spiess.webm" type="video/webm">
           <source src="./video/hero-spiess.mp4" type="video/mp4">
         </video>
@@ -236,14 +236,20 @@
     (() => {
       const vid = document.querySelector('[data-hero-video]'), btn = document.querySelector('[data-video-toggle]');
       if (!vid || !btn) return;
-      const s = { held: matchMedia('(prefers-reduced-motion: reduce)').matches, seen: true };
+      vid.muted = true;
+      const s = { held: matchMedia('(prefers-reduced-motion: reduce)').matches, away: false };
       const sync = () => {
-        if (!s.held && s.seen) vid.play().catch(() => {}); else vid.pause();
+        if (!s.held && !s.away) vid.play().catch(() => {}); else vid.pause();
         btn.textContent = s.held ? 'Video abspielen' : 'Video anhalten';
         btn.setAttribute('aria-pressed', String(s.held));
       };
       btn.addEventListener('click', () => { s.held = !s.held; sync(); });
-      new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(vid);
+      // Pause only once the hero has really scrolled away; never block the first play.
+      let seenOnce = false;
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) seenOnce = true; s.away = seenOnce && !e.isIntersecting; sync(); }).observe(vid);
+      // Some browsers refuse muted autoplay until the page is touched: retry then.
+      vid.addEventListener('canplay', sync, { once: true });
+      document.addEventListener('pointerdown', () => { if (vid.paused) sync(); }, { once: true });
       sync();
     })();
 
