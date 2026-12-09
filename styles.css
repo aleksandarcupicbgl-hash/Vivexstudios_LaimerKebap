@@ -55,12 +55,16 @@ a:not(.btn):not(.skip) { color: inherit; text-decoration-thickness: 1px; text-un
 .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(560px, 78svh); color: var(--color-white); background: var(--color-charcoal); }
 .hero__media { position: absolute; inset: 0; z-index: 0; background: var(--color-charcoal); }
 .hero__media[data-note]::after { top: var(--space-lg); bottom: auto; left: auto; right: var(--gutter); color: var(--color-gray); }
-.hero__scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, var(--scrim) 0%, var(--scrim-soft) 70%); pointer-events: none; }
+.hero__scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, var(--scrim) 0%, var(--scrim) 30%, var(--scrim-soft) 85%); pointer-events: none; }
 .hero__inner { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: var(--space-4xl) var(--space-2xl); }
 .hero h1 { color: var(--color-white); text-wrap: balance; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-xl); }
 .pause { position: absolute; right: var(--gutter); bottom: var(--space-lg); z-index: 4; padding: var(--space-xs) var(--space-sm); border: 0; border-radius: var(--radius-button); background: transparent; color: var(--color-white); font: 500 var(--text-caption)/1 var(--font-body); letter-spacing: var(--tracking-body); text-transform: uppercase; cursor: pointer; }
 .pause:hover { text-decoration: underline; }
+.pause:focus-visible { outline: 3px solid var(--color-white); outline-offset: 2px; }
+.pause:active { transform: translateY(1px); }
+html:not(.js) .pause { display: none; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; z-index: 1; }
 
 /* Slots: placeholder frames until the owner's photos and video land */
 [data-slot] > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }

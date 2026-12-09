@@ -34,7 +34,12 @@
   <main id="main">
     <!-- Hero: full-bleed frame, ready for the shop's video or photo -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media" data-slot="hero" data-alt="Video oder Foto: der Drehspieß an der Theke, Fleisch wird abgeschnitten" data-note="Video oder Foto: Drehspieß an der Theke, quer"></div>
+      <div class="hero__media" data-slot="hero" data-alt="Der Drehspieß dreht sich im Grill vor der roten Wand">
+        <video class="hero__video" muted loop playsinline preload="auto" poster="./video/hero-spiess.jpg" aria-hidden="true" data-hero-video>
+          <source src="./video/hero-spiess.webm" type="video/webm">
+          <source src="./video/hero-spiess.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="container hero__inner">
         <h1 id="hero-title">Vom Spieß, frisch geschnitten</h1>
@@ -43,6 +48,7 @@
           <a class="btn btn--line-white" href="#besuch">Anfahrt</a>
         </div>
       </div>
+      <button class="pause" type="button" data-video-toggle>Video anhalten</button>
     </section>
 
     <!-- Centered text block with CTA -->
@@ -225,6 +231,21 @@
       });
       select(tabs[0], false);
     });
+
+    // Hero loop: plays only when motion is welcome and the hero is on screen; a visible control pauses it.
+    (() => {
+      const vid = document.querySelector('[data-hero-video]'), btn = document.querySelector('[data-video-toggle]');
+      if (!vid || !btn) return;
+      const s = { held: matchMedia('(prefers-reduced-motion: reduce)').matches, seen: true };
+      const sync = () => {
+        if (!s.held && s.seen) vid.play().catch(() => {}); else vid.pause();
+        btn.textContent = s.held ? 'Video abspielen' : 'Video anhalten';
+        btn.setAttribute('aria-pressed', String(s.held));
+      };
+      btn.addEventListener('click', () => { s.held = !s.held; sync(); });
+      new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(vid);
+      sync();
+    })();
 
     // Slots: hallmarkSlots({ hero: 'video/spiess.mp4', pide: 'bilder/pide.jpg' }) swaps in the owner's files.
     window.hallmarkSlots = (m) => {
