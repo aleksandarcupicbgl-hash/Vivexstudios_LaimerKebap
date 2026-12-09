@@ -11,177 +11,169 @@
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
 
-  <header class="slab">
-    <div class="container slab__row">
+  <!-- Star symbol, reused by the star band -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 0l4.6 9 9.5-3.1-3.1 9.5 9 4.6-9 4.6 3.1 9.5-9.5-3.1L20 40l-4.6-9-9.5 3.1 3.1-9.5L0 20l9-4.6-3.1-9.5 9.5 3.1z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="checker" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="container nav__row">
+      <ul class="nav__links">
+        <li><a href="#karte">Karte</a></li>
+        <li><a href="#gerichte">Gerichte</a></li>
+        <li><a href="#besuch">Öffnungszeiten</a></li>
+      </ul>
       <a class="wordmark" href="#top" aria-label="Laimer Kebap Haus, zum Seitenanfang">Laimer Kebap Haus</a>
-      <nav aria-label="Hauptnavigation">
-        <ul class="slab__links">
-          <li><a href="#karte">Karte</a></li>
-          <li><a href="#gerichte">Gerichte</a></li>
-          <li><a class="btn btn--primary btn--small" href="#besuch">Anfahrt</a></li>
-        </ul>
-      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--red" href="#besuch">Anfahrt</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero: Poster. Full-bleed photo slot, head low left, the offer low right. -->
+    <!-- Hero: full-bleed frame, ready for the shop's video or photo -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <figure class="hero__photo" data-slot="hero" data-alt="Der Drehspieß an der Theke, nah und quer, im Hintergrund die rote Wand mit den Flammen" data-note="Foto: Drehspieß an der Theke, quer, nah"></figure>
+      <div class="hero__media" data-slot="hero" data-alt="Video oder Foto: der Drehspieß an der Theke, Fleisch wird abgeschnitten" data-note="Video oder Foto: Drehspieß an der Theke, quer"></div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <div class="hero__text">
-          <h1 id="hero-title">Vom Spieß, frisch geschnitten.</h1>
-          <p class="lead">Kebap, Dürüm, Pide und Lahmacun, frisch an der Theke gemacht.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="#karte">Zur Karte</a>
-            <a class="btn btn--secondary" href="#besuch">Anfahrt</a>
-          </div>
+        <h1 id="hero-title">Vom Spieß, frisch geschnitten</h1>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="#karte">Zur Karte</a>
+          <a class="btn btn--line-white" href="#besuch">Anfahrt</a>
         </div>
-        <figure class="offer" aria-label="Angebot: Döner Menü für 15,50 Euro">
-          <p class="offer__name">Döner Menü</p>
-          <p class="offer__price"><span class="num">15,50</span> €</p>
-          <figcaption class="offer__line">Döner, Pommes und ein Getränk, 0,33&nbsp;l Dose</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- Karte: the chalkboard as a switcher -->
+    <!-- Centered text block with CTA -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container intro__inner">
+        <h2 id="intro-title" class="visually-hidden">Was es gibt</h2>
+        <p class="intro__text">Kebap, Dürüm, Pide und Lahmacun, dazu Falafel, Halloumi und Pizza. Alles an der Theke gemacht, so wie du es bestellst.</p>
+        <a class="btn btn--red" href="#karte">Zur Karte</a>
+      </div>
+    </section>
+
+    <div class="stars" aria-hidden="true">
+      <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+    </div>
+
+    <!-- Karte -->
     <section class="karte" id="karte" aria-labelledby="karte-title">
-      <div class="container karte__grid opens">
+      <div class="container">
         <div class="karte__head">
           <h2 id="karte-title">Die Karte</h2>
-          <p class="lead">Die Preise der Tafel im Laden. Bezahlt wird bar.</p>
-          <div class="tabs" role="tablist" aria-label="Kategorien der Karte" data-tabs>
-            <button class="tab" role="tab" id="tab-kebap" aria-controls="panel-kebap" aria-selected="true">Kebap und Köfte</button>
-            <button class="tab" role="tab" id="tab-pide" aria-controls="panel-pide" aria-selected="false" tabindex="-1">Pide und Lahmacun</button>
-            <button class="tab" role="tab" id="tab-veg" aria-controls="panel-veg" aria-selected="false" tabindex="-1">Vegetarisch</button>
-            <button class="tab" role="tab" id="tab-chicken" aria-controls="panel-chicken" aria-selected="false" tabindex="-1">Chicken und Snacks</button>
-          </div>
+          <p class="karte__sub">Die Preise der Tafel im Laden. Bezahlt wird bar.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Kategorien der Karte" data-tabs>
+          <button class="tab" role="tab" id="tab-kebap" aria-controls="panel-kebap" aria-selected="true">Kebap und Köfte</button>
+          <button class="tab" role="tab" id="tab-pide" aria-controls="panel-pide" aria-selected="false" tabindex="-1">Pide und Lahmacun</button>
+          <button class="tab" role="tab" id="tab-veg" aria-controls="panel-veg" aria-selected="false" tabindex="-1">Vegetarisch</button>
+          <button class="tab" role="tab" id="tab-chicken" aria-controls="panel-chicken" aria-selected="false" tabindex="-1">Chicken und Snacks</button>
         </div>
 
-        <div class="karte__panels">
+        <div class="panels">
           <section class="panel" role="tabpanel" id="panel-kebap" aria-labelledby="tab-kebap" tabindex="0">
             <h3 class="panel__title">Kebap und Köfte</h3>
             <ul class="menu">
-              <li><span class="dish">Kebap Sandwich</span><span class="price num">8,50</span></li>
-              <li><span class="dish">Vollkorn Sandwich</span><span class="price num">9,00</span></li>
-              <li><span class="dish">Kebap Dürüm</span><span class="price num">9,50</span></li>
-              <li><span class="dish">XXL Kebap</span><span class="price num">11,00</span></li>
-              <li><span class="dish">Kebap Box <small>Salat, Fleisch, Soße</small></span><span class="price num">8,50</span></li>
-              <li><span class="dish">Kebap Box <small>Reis oder Pommes</small></span><span class="price num">9,00</span></li>
-              <li><span class="dish">Kebap Teller <small>Reis oder Pommes, Salat, Soße</small></span><span class="price num">16,00</span></li>
-              <li><span class="dish">Köfte Sandwich</span><span class="price num">9,50</span></li>
-              <li><span class="dish">Köfte Dürüm</span><span class="price num">10,00</span></li>
-              <li><span class="dish">Köfte Teller <small>Reis und Salat</small></span><span class="price num">17,00</span></li>
+              <li><span class="dish">Kebap Sandwich</span><span class="price">8,50</span></li>
+              <li><span class="dish">Vollkorn Sandwich</span><span class="price">9,00</span></li>
+              <li><span class="dish">Kebap Dürüm</span><span class="price">9,50</span></li>
+              <li><span class="dish">XXL Kebap</span><span class="price">11,00</span></li>
+              <li><span class="dish">Kebap Box <small>Salat, Fleisch, Soße</small></span><span class="price">8,50</span></li>
+              <li><span class="dish">Kebap Box <small>Reis oder Pommes</small></span><span class="price">9,00</span></li>
+              <li><span class="dish">Kebap Teller <small>Reis oder Pommes, Salat, Soße</small></span><span class="price">16,00</span></li>
+              <li><span class="dish">Köfte Sandwich</span><span class="price">9,50</span></li>
+              <li><span class="dish">Köfte Dürüm</span><span class="price">10,00</span></li>
+              <li><span class="dish">Köfte Teller <small>Reis und Salat</small></span><span class="price">17,00</span></li>
             </ul>
-            <p class="menu__note">Mit Käse <span class="num">+1,20 €</span></p>
+            <p class="menu__note">Mit Käse +1,20 €</p>
           </section>
 
           <section class="panel" role="tabpanel" id="panel-pide" aria-labelledby="tab-pide" tabindex="0">
             <h3 class="panel__title">Pide und Lahmacun</h3>
             <ul class="menu">
-              <li><span class="dish">Pide <small>Hackfleisch, Käse oder Spinat</small></span><span class="price num">8,50</span></li>
-              <li><span class="dish">Pide <small>mit Salat und Soße</small></span><span class="price num">11,50</span></li>
-              <li><span class="dish">Pide Sucuk, lang <small>vegetarisch oder mit Ei</small></span><span class="price num">14,00</span></li>
-              <li><span class="dish">Lahmacun <small>mit Salat und Soße</small></span><span class="price num">8,50</span></li>
-              <li><span class="dish">Lahmacun mit Fleisch <small>Fleisch, Salat, Soße</small></span><span class="price num">10,50</span></li>
-              <li><span class="dish">İskender Kebap</span><span class="price num">18,00</span></li>
-              <li><span class="dish">Putenschnitzel <small>Salat und Pommes</small></span><span class="price num">12,00</span></li>
+              <li><span class="dish">Pide <small>Hackfleisch, Käse oder Spinat</small></span><span class="price">8,50</span></li>
+              <li><span class="dish">Pide <small>mit Salat und Soße</small></span><span class="price">11,50</span></li>
+              <li><span class="dish">Pide Sucuk, lang <small>vegetarisch oder mit Ei</small></span><span class="price">14,00</span></li>
+              <li><span class="dish">Lahmacun <small>mit Salat und Soße</small></span><span class="price">8,50</span></li>
+              <li><span class="dish">Lahmacun mit Fleisch <small>Fleisch, Salat, Soße</small></span><span class="price">10,50</span></li>
+              <li><span class="dish">İskender Kebap</span><span class="price">18,00</span></li>
+              <li><span class="dish">Putenschnitzel <small>Salat und Pommes</small></span><span class="price">12,00</span></li>
             </ul>
           </section>
 
           <section class="panel" role="tabpanel" id="panel-veg" aria-labelledby="tab-veg" tabindex="0">
             <h3 class="panel__title">Vegetarisch</h3>
             <ul class="menu">
-              <li><span class="dish">Falafel Sandwich</span><span class="price num">8,50</span></li>
-              <li><span class="dish">Falafel Dürüm</span><span class="price num">9,50</span></li>
-              <li><span class="dish">Falafel Teller</span><span class="price num">16,00</span></li>
-              <li><span class="dish">Veggie Sandwich</span><span class="price num">8,50</span></li>
-              <li><span class="dish">Veggie Dürüm</span><span class="price num">9,50</span></li>
-              <li><span class="dish">Halloumi Sandwich</span><span class="price num">8,50</span></li>
-              <li><span class="dish">Halloumi Dürüm</span><span class="price num">9,50</span></li>
-              <li><span class="dish">Falloumi Dürüm</span><span class="price num">10,50</span></li>
-              <li><span class="dish">Vorspeisenteller</span><span class="price num">8,50</span></li>
-              <li><span class="dish">Linsensuppe</span><span class="price num">7,50</span></li>
+              <li><span class="dish">Falafel Sandwich</span><span class="price">8,50</span></li>
+              <li><span class="dish">Falafel Dürüm</span><span class="price">9,50</span></li>
+              <li><span class="dish">Falafel Teller</span><span class="price">16,00</span></li>
+              <li><span class="dish">Veggie Sandwich</span><span class="price">8,50</span></li>
+              <li><span class="dish">Veggie Dürüm</span><span class="price">9,50</span></li>
+              <li><span class="dish">Halloumi Sandwich</span><span class="price">8,50</span></li>
+              <li><span class="dish">Halloumi Dürüm</span><span class="price">9,50</span></li>
+              <li><span class="dish">Falloumi Dürüm</span><span class="price">10,50</span></li>
+              <li><span class="dish">Vorspeisenteller</span><span class="price">8,50</span></li>
+              <li><span class="dish">Linsensuppe</span><span class="price">7,50</span></li>
             </ul>
           </section>
 
           <section class="panel" role="tabpanel" id="panel-chicken" aria-labelledby="tab-chicken" tabindex="0">
             <h3 class="panel__title">Chicken und Snacks</h3>
             <ul class="menu">
-              <li><span class="dish">Chicken Nuggets Box <small>7 Stück mit Salat</small></span><span class="price num">8,50</span></li>
-              <li><span class="dish">Chicken Nuggets Teller <small>10 Stück, Pommes, Salat</small></span><span class="price num">14,00</span></li>
-              <li><span class="dish">Chicken Wings Box <small>6 Stück mit Salat</small></span><span class="price num">8,50</span></li>
-              <li><span class="dish">Chicken Wings Teller <small>9 Stück, Pommes, Salat, Soße</small></span><span class="price num">14,00</span></li>
-              <li><span class="dish">Pommes</span><span class="price num">5,50</span></li>
-              <li><span class="dish">Pizzaeckstück</span><span class="price num">3,50</span></li>
-              <li><span class="dish">Türkischer Kaffee</span><span class="price num">2,00</span></li>
+              <li><span class="dish">Chicken Nuggets Box <small>7 Stück mit Salat</small></span><span class="price">8,50</span></li>
+              <li><span class="dish">Chicken Nuggets Teller <small>10 Stück, Pommes, Salat</small></span><span class="price">14,00</span></li>
+              <li><span class="dish">Chicken Wings Box <small>6 Stück mit Salat</small></span><span class="price">8,50</span></li>
+              <li><span class="dish">Chicken Wings Teller <small>9 Stück, Pommes, Salat, Soße</small></span><span class="price">14,00</span></li>
+              <li><span class="dish">Pommes</span><span class="price">5,50</span></li>
+              <li><span class="dish">Pizzaeckstück</span><span class="price">3,50</span></li>
+              <li><span class="dish">Türkischer Kaffee</span><span class="price">2,00</span></li>
             </ul>
           </section>
         </div>
       </div>
     </section>
 
-    <!-- Der Spieß: statement beside the spit -->
+    <div class="checker" aria-hidden="true"></div>
+
+    <!-- Der Spieß: text and image -->
     <section class="spiess" aria-labelledby="spiess-title">
       <div class="container spiess__grid">
         <div class="spiess__text">
           <h2 id="spiess-title">Der Spieß</h2>
-          <p class="standfirst">55&nbsp;% Pute, 30&nbsp;% Hähnchen, gewürzt und geschichtet, vor deinen Augen dünn abgeschnitten.</p>
+          <p class="spiess__big">55&nbsp;% Pute, 30&nbsp;% Hähnchen, vor deinen Augen dünn abgeschnitten.</p>
           <p class="spiess__line">Dazu Salat, Soßen und Käse aus der offenen Theke, im Brot, im Dürüm oder auf dem Teller.</p>
         </div>
-        <figure class="spiess__photo" data-slot="spiess" data-alt="Der Drehspieß im Grill, hochkant, die gebräunte Kruste nah" data-note="Foto: Drehspieß im Grill, hochkant"></figure>
+        <div class="spiess__photo" data-slot="spiess" data-alt="Der Drehspieß im Grill, hochkant, die gebräunte Kruste nah" data-note="Foto: Drehspieß im Grill, hochkant"></div>
       </div>
     </section>
 
-    <!-- Gerichte: a rail of the oven and the pot -->
-    <section class="gerichte" id="gerichte" aria-labelledby="gerichte-title">
-      <div class="container gerichte__head">
-        <h2 id="gerichte-title">Mehr als Döner</h2>
-        <p class="lead">Pide, Lahmacun und Pizza kommen aus dem Ofen hinter der Theke.</p>
+    <!-- The red wall: Döner Menü and the dishes as polaroids -->
+    <section class="wall" id="gerichte" aria-labelledby="wall-title">
+      <div class="container">
+        <div class="wall__head">
+          <h2 id="wall-title">Döner Menü</h2>
+          <p class="wall__price">15,50 €</p>
+          <p class="wall__line">Döner, Pommes und ein Getränk, 0,33&nbsp;l Dose</p>
+        </div>
+        <ul class="polaroids" aria-label="Mehr als Döner">
+          <li class="polaroid"><div class="polaroid__photo" data-slot="pide" data-alt="Pide aus dem Ofen, von schräg oben" data-note="Foto: Pide"></div><p class="polaroid__cap"><span>Pide</span><span>8,50 €</span></p></li>
+          <li class="polaroid"><div class="polaroid__photo" data-slot="lahmacun" data-alt="Lahmacun mit Salat und Zitrone, von oben" data-note="Foto: Lahmacun"></div><p class="polaroid__cap"><span>Lahmacun</span><span>8,50 €</span></p></li>
+          <li class="polaroid"><div class="polaroid__photo" data-slot="iskender" data-alt="İskender Kebap auf dem Teller, mit Tomatensoße und Joghurt" data-note="Foto: İskender Kebap"></div><p class="polaroid__cap"><span>İskender</span><span>18,00 €</span></p></li>
+          <li class="polaroid"><div class="polaroid__photo" data-slot="pizza" data-alt="Pizza mit Paprika und Tomate auf dem Blech, angeschnitten" data-note="Foto: Pizza"></div><p class="polaroid__cap"><span>Pizzaeckstück</span><span>3,50 €</span></p></li>
+          <li class="polaroid"><div class="polaroid__photo" data-slot="falafel" data-alt="Falafel Teller mit Salat und Hummus, von oben" data-note="Foto: Falafel Teller"></div><p class="polaroid__cap"><span>Falafel Teller</span><span>16,00 €</span></p></li>
+        </ul>
       </div>
-      <ul class="rail" tabindex="0" aria-label="Gerichte, seitlich scrollbar">
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="pide" data-alt="Pide mit Sucuk, aus dem Ofen, von schräg oben" data-note="Foto: Pide"></div>
-          <h3>Pide</h3>
-          <p class="dishcard__meta">Hackfleisch, Käse oder Spinat <span class="num">8,50 €</span></p>
-        </li>
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="lahmacun" data-alt="Lahmacun mit Salat und Zitrone, von oben" data-note="Foto: Lahmacun"></div>
-          <h3>Lahmacun</h3>
-          <p class="dishcard__meta">Mit Salat und Soße <span class="num">8,50 €</span></p>
-        </li>
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="iskender" data-alt="İskender Kebap auf dem Teller, mit Tomatensoße und Joghurt" data-note="Foto: İskender Kebap"></div>
-          <h3>İskender Kebap</h3>
-          <p class="dishcard__meta">Vom Spieß, auf dem Teller <span class="num">18,00 €</span></p>
-        </li>
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="pizza" data-alt="Pizza mit Paprika und Tomate auf dem Blech, angeschnitten" data-note="Foto: Pizza"></div>
-          <h3>Pizzaeckstück</h3>
-          <p class="dishcard__meta">Aus der Vitrine <span class="num">3,50 €</span></p>
-        </li>
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="falafel" data-alt="Falafel Teller mit Salat und Hummus, von oben" data-note="Foto: Falafel Teller"></div>
-          <h3>Falafel Teller</h3>
-          <p class="dishcard__meta">Vegetarisch <span class="num">16,00 €</span></p>
-        </li>
-        <li class="dishcard">
-          <div class="dishcard__photo" data-slot="suppe" data-alt="Linsensuppe in der Schale mit Zitrone" data-note="Foto: Linsensuppe"></div>
-          <h3>Linsensuppe</h3>
-          <p class="dishcard__meta">Mit Zitrone <span class="num">7,50 €</span></p>
-        </li>
-      </ul>
     </section>
 
-    <!-- Besuch: visit information on the ink band -->
+    <!-- Visit: charcoal panel -->
     <section class="besuch" id="besuch" aria-labelledby="besuch-title">
       <div class="container besuch__grid">
         <div class="besuch__where">
           <h2 id="besuch-title">Komm vorbei</h2>
           <p class="besuch__address"><span class="fill" data-fill="address">Straße und Hausnummer folgen</span></p>
-          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Laimer+Kebap+Haus" rel="noopener">Route planen</a>
+          <a class="btn btn--red" href="https://www.google.com/maps/search/?api=1&amp;query=Laimer+Kebap+Haus" rel="noopener">Route planen</a>
         </div>
         <table class="facts">
           <caption class="visually-hidden">Öffnungszeiten und Hinweise</caption>
@@ -197,14 +189,12 @@
     </section>
   </main>
 
-  <footer class="close">
-    <div class="container close__grid">
-      <p class="close__line">Bis gleich an der Theke.</p>
-      <div class="close__sign">
-        <p class="close__name">Laimer Kebap Haus</p>
-        <p class="close__date">Preise wie an der Tafel, Stand Dezember 2026</p>
-      </div>
-      <ul class="close__links">
+  <div class="checker" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="container foot__inner">
+      <p class="foot__mark">Laimer Kebap Haus</p>
+      <p class="foot__line">Bis gleich an der Theke. Preise wie an der Tafel, Stand Dezember 2026.</p>
+      <ul class="foot__links">
         <li><a href="./impressum.html">Impressum</a></li>
         <li><a href="./datenschutz.html">Datenschutz</a></li>
       </ul>
@@ -235,8 +225,25 @@
       });
       select(tabs[0], false);
     });
+
+    // Slots: hallmarkSlots({ hero: 'video/spiess.mp4', pide: 'bilder/pide.jpg' }) swaps in the owner's files.
+    window.hallmarkSlots = (m) => {
+      for (const [k, v] of Object.entries(m)) {
+        const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue;
+        const src = typeof v === 'string' ? v : v.src;
+        s.querySelectorAll(':scope > img, :scope > video').forEach((o) => o.remove());
+        if (/\.(mp4|webm)$/i.test(src)) {
+          const vid = Object.assign(document.createElement('video'), { src, muted: true, loop: true, playsInline: true, autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches });
+          vid.setAttribute('aria-hidden', 'true'); s.prepend(vid);
+          const host = s.parentElement; host.querySelector('.pause')?.remove();
+          const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'pause', textContent: vid.autoplay ? 'Video anhalten' : 'Video abspielen' });
+          btn.addEventListener('click', () => { if (vid.paused) { vid.play(); btn.textContent = 'Video anhalten'; } else { vid.pause(); btn.textContent = 'Video abspielen'; } });
+          host.append(btn);
+        } else {
+          const im = new Image(); im.src = src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.prepend(im);
+        }
+      }
+    };
   </script>
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>

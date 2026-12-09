@@ -1,19 +1,59 @@
+/* Laimer Kebap Haus · design tokens
+ * Derived from the supplied style reference (pizza-parlour poster system):
+ * two neutrals plus one loud red, a condensed uppercase display face, a tracked workhorse sans,
+ * 7.2px button radius, pills for tags, one hard 4px drop, checkered and star bands.
+ * Display: Anton (free stand-in for Borensa). Body and UI: Familjen Grotesk (free stand-in for Offset TM). */
 :root {
   color-scheme: light;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97% 0.007 86); --color-paper-2: oklch(94% 0.010 86); --color-paper-3: oklch(91% 0.012 84);
-  --color-ink: oklch(16% 0.012 280); --color-ink-2: oklch(29% 0.011 280); --color-muted: oklch(48% 0.010 75);
-  --color-rule: oklch(85% 0.009 85); --color-rule-2: oklch(64% 0.010 80);
-  --color-accent: oklch(52% 0.190 29); --color-accent-ink: oklch(98% 0.005 88); --color-focus: oklch(55% 0.200 29);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif; --font-body: "Source Serif 4", ui-serif, Georgia, serif;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 4px; --shadow-card: none;
-  --tracking-display: -0.012em; --display-weight: 800;
+
+  /* Colours */
+  --color-red: #ed2023;          /* surfaces, large type, the brand moments */
+  --color-red-deep: #d81b1e;     /* button fills carrying small white text: 5.1:1 instead of 4.35:1 */
+  --color-charcoal: #2b2f36;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray: #bfbfbf;
+
+  /* Aliases used by base.css and the page */
+  --color-paper: var(--color-white); --color-paper-2: #f4f4f4; --color-paper-3: #e9e9ea;
+  --color-ink: var(--color-charcoal); --color-ink-2: var(--color-charcoal); --color-muted: #5d626b;
+  --color-rule: var(--color-gray); --color-rule-2: var(--color-charcoal);
+  --color-accent: var(--color-red); --color-accent-ink: var(--color-white);
+  --color-focus: var(--color-charcoal); --color-error: var(--color-red-deep);
+  --shadow-hard: rgba(0, 0, 0, 0.25) 0px 4px 4px 0px;
+  --scrim: rgba(43, 47, 54, 0.78);
+  --scrim-soft: rgba(43, 47, 54, 0.15);
+  --white-24: rgba(255, 255, 255, 0.24);
+
+  /* Type */
+  --font-display: "Anton", "Bebas Neue", "Oswald", Impact, sans-serif;
+  --font-body: "Familjen Grotesk", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --tracking-body: 0.04em;
+  --tracking-display: -0.02em;
+  --tracking-heading: 0.01em;
+
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2.125rem; --text-3xl: 3.375rem;
+  --text-caption: 0.875rem; --text-body: 1.25rem; --text-subheading: 1.5rem;
+  --text-heading-sm: clamp(1.75rem, 1.2vw + 1.3rem, 2.125rem);
+  --text-heading: clamp(2.5rem, 2.5vw + 1.6rem, 3.375rem);
+  --text-heading-lg: clamp(3rem, 4vw + 1.6rem, 5rem);
+  --text-display: clamp(3.5rem, 7vw + 1.5rem, 7.5rem);
+  --text-display-s: var(--text-heading-lg); --text-section: var(--text-heading-lg); --text-title: var(--text-subheading); --text-lead: var(--text-body);
+
+  /* Space (4px base) */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 128px; --space-5xl: 196px;
+
+  /* Shape */
+  --radius-button: 7.2px; --radius-card: 10px; --radius-pill: 9999px; --radius-input: 7.2px;
+
+  /* Layout */
+  --container: 1328px; --gutter: 64px; --gap-columns: 32px; --measure: 600px;
+  --section-gap-s: 80px; --section-gap: 112px; --section-gap-l: 144px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 200ms; --dur-long: 420ms;
+
+  /* Layers */
+  --z-base: 1; --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
 }
