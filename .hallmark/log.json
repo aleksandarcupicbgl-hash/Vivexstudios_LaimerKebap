@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-red",
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "8 empty slots for owner photos",
+  "photos": [],
+  "entry": "visit",
+  "fingerprint": "poster-switcher-statement-rail-band-letter",
+  "sections": [
+   "Hero",
+   "Switcher",
+   "Statement split",
+   "Rail",
+   "Band table",
+   "Footer"
+  ],
+  "signature": "Döner Menü 15,50 € at display size in the hero",
+  "waived": [
+   "81",
+   "68"
+  ],
+  "prompt": "Laimer Kebap Haus premium website, placeholders",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]
